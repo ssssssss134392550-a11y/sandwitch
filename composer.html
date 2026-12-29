@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Composer ton sandwich</title>
+<style>
+body { margin: 0; font-family: Arial, sans-serif; }
+h1 { text-align: center; }
+
+/* diviser la page sur 2 sandwitch et choix*/
+#composer { display: flex;/*mettre ses 2 fils à coté*/    gap: 30px; max-width: 900px; margin: 0 auto;}
+#sandwich, #choix { flex: 1 /*pour organiser espace des deux fils dans la page */; border: 2px solid black; border-radius: 10px; padding: 20px /*pour organiser l espace entre le contenu et le cadre*/; box-sizing: border-box; }
+#sandwich h2, #choix h2 { text-align: center; margin-top: 0; }
+
+
+/* construire une ligne */
+.ligne { display: flex/*aligner les compsant de chaque ligne*/ ; align-items: center; gap: 15px; padding: 16px 0 10px; border-bottom: 1px solid #ccc;/*ligne gris au dessous*/ }
+.ligne span { font-size: 18px; }
+.ligne small { margin-left: auto; color: #888; }
+.boutons /*conteneur qui regroupe les 2 boutons*/ { display: flex; gap: 10px; margin-left: auto;/*pousser les bouttons vers la droites de page*/ }
+.boutons button { width: 36px; height: 36px; border: none; border-radius: 50%; background: #d32f2f; color: #fff; font-size: 22px; cursor: pointer;/*afficher la main sur la bouton pour savoir que cliquable*/ }
+.mini /*le petit dessin */ { zoom: 0.6; width: 100px; height: 100px; flex: none; }   /* dessin réduit à 60 % */
+
+
+
+/* phase de gliser et déposer*/
+.mini { cursor: grab /*afficher la main sur le dessin*/ ; }
+.astuce /*le texte au dessous de texte*/ { text-align: center; color: #888; font-size: 14px; margin: 0 0 5px; }
+
+/* LE SANDWICH  */
+#haut, #couches, #bas { width: 240px; margin: 0 auto; }
+#haut { position: relative; height: 70px; border-radius: 120px 120px 12px 12px; background:#d9984a; }
+#bas { height: 35px; border-radius: 8px 8px 35px 35px; background: #d9984a; }
+.graine-h { position: absolute; width: 14px; height: 8px; border-radius: 50%; background: #fff3d6; }
+ 
+
+/*les couches à ajouter*/
+#couches .c-tomate    { height: 14px; background: #e53935; border-radius: 10px; }
+#couches .c-concombre { height: 10px; background: #9ccc65; border-radius: 6px; }
+#couches .c-oignon    { height: 8px;  background: #ce93d8; border-radius: 6px; }
+#couches .c-fromage   { height: 10px; background: #ffd54a; }
+#couches .c-poivron   { height: 12px; background: #d32f2f; border-radius: 8px; }
+#couches .c-carotte   { height: 10px; background: #ff9800; border-radius: 6px; }
+#couches .c-frites    { height: 14px; background: #f9d56e; border-radius: 4px; }
+#couches .c-laitue    { height: 14px; background: #7cb342; border-radius: 20px; }
+#couches .c-olive     { height: 10px; background: #689f38; border-radius: 6px; }
+#couches .c-steak     { height: 22px; background: #6d3b1f; border-radius: 12px; }
+#couches .c-poulet    { height: 18px; background: #e0b37a; border-radius: 12px; }
+#couches .c-saucisse  { height: 16px; background: #c0603a; border-radius: 8px; }
+
+/*  LES DESSINS (comme sur la page 1)  */
+/* Tomate */
+.tomate { position: relative; width: 100px; height: 100px; border-radius: 50%; background: tomato; }
+.tige { position: absolute; top: -25%; left: 50%; width: 5%; height: 30%; background: #2e7d32; border-radius: 5px; transform: rotate(8deg); }
+.feaulle { position: absolute; top: -5%; width: 40%; height: 10%; background: #43a047; border-radius: 50%; }
+.gauche { left: 45px; transform: rotate(-25deg); }
+/* Concombre */
+.concombre { position: relative; width: 100px; height: 100px; border-radius: 50%; background: #2e7d32; }
+.chair { position: absolute; top: 8%; left: 8%; width: 84%; height: 84%; border-radius: 50%; background: #c5e1a5; }
+.coeur { position: absolute; top: 28%; left: 28%; width: 44%; height: 44%; border-radius: 50%; background: #dcedc8; }
+.graine { position: absolute; width: 8%; height: 14%; border-radius: 50%; background: #f1f8e9; }
+.g1 { top: 28%; left: 46%; } .g2 { top: 36%; left: 62%; } .g3 { top: 54%; left: 62%; }
+.g4 { top: 62%; left: 46%; } .g5 { top: 54%; left: 30%; } .g6 { top: 36%; left: 30%; }
+/* Oignon */
+.oignon { position: relative; box-sizing: border-box; width: 100px; height: 100px; border-radius: 50%; background: #f3e5f5; border: 5px solid #8e24aa; }
+.anneau { position: absolute; box-sizing: border-box; border-radius: 50%; }
+.a1 { top: 12%; left: 12%; width: 76%; height: 76%; border: 3px solid #ba68c8; }
+.a2 { top: 26%; left: 26%; width: 48%; height: 48%; border: 3px solid #ce93d8; }
+.a3 { top: 38%; left: 38%; width: 24%; height: 24%; background: #e1bee7; }
+/* Fromage */
+.fromage { position: relative; width: 100px; height: 100px; background: #ffd54a; clip-path: polygon(0% 45%, 100% 10%, 100% 100%, 0% 100%); }
+.croute { position: absolute; bottom: 0; left: 0; width: 100%; height: 12%; background: #e6a800; }
+.trou { position: absolute; border-radius: 50%; background: #f0b400; }
+.t1 { top: 55%; left: 15%; width: 18%; height: 18%; } .t2 { top: 40%; left: 55%; width: 14%; height: 14%; }
+.t3 { top: 66%; left: 42%; width: 20%; height: 20%; } .t4 { top: 68%; left: 76%; width: 16%; height: 16%; }
+.t5 { top: 28%; left: 80%; width: 10%; height: 10%; }
+/* Pain */
+.pain { position: relative; width: 100px; height: 100px; }
+.pain-haut { position: absolute; top: 8%; left: 0; width: 100%; height: 56%; border-radius: 50px 50px 8px 8px; background:#d9984a;; }
+.pain-bas { position: absolute; top: 68%; left: 0; width: 100%; height: 24%; border-radius: 6px 6px 30px 30px; background: #d9984a; }
+.graine-s { position: absolute; width: 9%; height: 5%; border-radius: 50%; background: #fff3d6; }
+.s1 { top: 22%; left: 30%; transform: rotate(-20deg); } .s2 { top: 20%; left: 55%; transform: rotate(25deg); }
+.s3 { top: 32%; left: 42%; transform: rotate(5deg); } .s4 { top: 38%; left: 66%; transform: rotate(-30deg); }
+.s5 { top: 40%; left: 22%; transform: rotate(35deg); }
+/* Poivron */
+.poivron { position: relative; width: 100px; height: 100px; }
+.corps-p { position: absolute; top: 14%; left: 8%; width: 84%; height: 82%; border-radius: 45% 45% 40% 40% / 30% 30% 60% 60%; background: #d32f2f; }
+.lobe-g, .lobe-d { position: absolute; top: 34%; width: 38%; height: 60%; border-radius: 50%; background: #c62828; }
+.lobe-g { left: 2%; } .lobe-d { left: 60%; }
+.tige-p { position: absolute; top: 0; left: 45%; width: 10%; height: 20%; border-radius: 4px; background: #2e7d32; }
+/* Carotte râpée */
+.carotte { position: relative; width: 100px; height: 100px; }
+.fil { position: absolute; width: 5%; height: 30%; border-radius: 5px; background: #ff9800; }
+.fil:nth-child(even) { background: #ef6c00; }
+.f1 { top: 50%; left: 15%; transform: rotate(60deg); } .f2 { top: 42%; left: 28%; transform: rotate(-30deg); }
+.f3 { top: 55%; left: 35%; transform: rotate(20deg); } .f4 { top: 38%; left: 45%; transform: rotate(-60deg); }
+.f5 { top: 52%; left: 52%; transform: rotate(75deg); } .f6 { top: 42%; left: 62%; transform: rotate(10deg); }
+.f7 { top: 55%; left: 70%; transform: rotate(-45deg); } .f8 { top: 30%; left: 38%; transform: rotate(35deg); }
+.f9 { top: 32%; left: 55%; transform: rotate(-20deg); }
+/* Frites */
+.frites { position: relative; width: 100px; height: 100px; }
+.baton { position: absolute; bottom: 5%; width: 11%; box-sizing: border-box; border-radius: 3px; background: #f9d56e; border: 1px solid #e0b43c; }
+.b1 { left: 10%; height: 62%; transform: rotate(-12deg); } .b2 { left: 22%; height: 78%; transform: rotate(-6deg); }
+.b3 { left: 35%; height: 70%; } .b4 { left: 48%; height: 85%; transform: rotate(4deg); }
+.b5 { left: 61%; height: 72%; transform: rotate(9deg); } .b6 { left: 74%; height: 60%; transform: rotate(14deg); }
+/* Laitue */
+.laitue { position: relative; width: 100px; height: 100px; }
+.bosse { position: absolute; width: 40%; height: 40%; border-radius: 50%; background: #7cb342; }
+.lb1 { top: 5%; left: 10%; } .lb2 { top: 5%; left: 50%; } .lb3 { top: 50%; left: 10%; } .lb4 { top: 50%; left: 50%; }
+.remplissage { position: absolute; top: 20%; left: 20%; width: 60%; height: 60%; border-radius: 50%; background: #7cb342; }
+.nervure { position: absolute; top: 20%; left: 48.5%; width: 3%; height: 60%; border-radius: 3px; background: #dcedc8; }
+/* Olive */
+.olive { position: relative; width: 70px; height: 100px; margin: 0 auto; border-radius: 50%; background: #689f38; }
+.piment-o { position: absolute; top: 10%; left: 32%; width: 36%; height: 22%; border-radius: 50%; background: #d32f2f; }
+/* Steak haché */
+.steak { position: relative; width: 100px; height: 100px; border-radius: 50%; background: #6d3b1f; overflow: hidden; }
+.marque { position: absolute; top: -20%; width: 8%; height: 140%; background: #3e2010; transform: rotate(45deg); }
+.m1 { left: 25%; } .m2 { left: 46%; } .m3 { left: 67%; }
+/* Poulet */
+.poulet { position: relative; width: 100px; height: 70px; margin: 15px 0; border-radius: 50% 50% 45% 55% / 60% 55% 45% 40%; background: #e0b37a; overflow: hidden; }
+.strie { position: absolute; top: -20%; width: 7%; height: 140%; background: #b9803f; transform: rotate(35deg); }
+.st1 { left: 28%; } .st2 { left: 48%; } .st3 { left: 68%; }
+/* Saucisse */
+.saucisse { position: relative; width: 100px; height: 36px; margin: 32px 0; border-radius: 18px; background: #c0603a; overflow: hidden; transform: rotate(-10deg); }
+.trait-s { position: absolute; top: -20%; width: 6%; height: 140%; background: #8e3b1f; transform: rotate(30deg); }
+.ts1 { left: 18%; } .ts2 { left: 38%; } .ts3 { left: 58%; } .ts4 { left: 78%; }
+</style>
+</head>
+
+<body>
+<h1>Composer ton sandwich</h1>
+
+<div id="composer">
+   
+    <div id="sandwich">
+        <h2>Ton sandwich</h2>
+        <div id="haut"></div>
+        <div id="couches"></div>
+        <div id="bas"></div>
+    </div>
+
+    <div id="choix"><h2>Tes ingrédients</h2><p class="astuce">Glisse un dessin sur le sandwich, ou clique sur +</p></div>
+</div>
+
+<script>
+const listeIngredients = [
+  { id: 'tomate',    nom: 'Tomate',        dessin: '<div class="dessin tomate"><div class="tige"></div><div class="feaulle gauche"></div></div>' },
+  { id: 'concombre', nom: 'Concombre',     dessin: '<div class="dessin concombre"><div class="chair"></div><div class="coeur"></div><div class="graine g1"></div><div class="graine g2"></div><div class="graine g3"></div><div class="graine g4"></div><div class="graine g5"></div><div class="graine g6"></div></div>' },
+  { id: 'oignon',    nom: 'Oignon',        dessin: '<div class="dessin oignon"><div class="anneau a1"></div><div class="anneau a2"></div><div class="anneau a3"></div></div>' },
+  { id: 'fromage',   nom: 'Fromage',       dessin: '<div class="dessin fromage"><div class="trou t1"></div><div class="trou t2"></div><div class="trou t3"></div><div class="trou t4"></div><div class="trou t5"></div></div>' },
+  { id: 'pain',      nom: 'Pain',          dessin: '<div class="dessin pain"><div class="pain-haut"></div><div class="graine-s s1"></div><div class="graine-s s2"></div><div class="graine-s s3"></div><div class="graine-s s4"></div><div class="graine-s s5"></div><div class="pain-bas"></div></div>' },
+  { id: 'poivron',   nom: 'Poivron',       dessin: '<div class="dessin poivron"><div class="corps-p"></div><div class="tige-p"></div></div>' },
+  { id: 'carotte',   nom: 'Carotte râpée', dessin: '<div class="dessin carotte"><div class="fil f1"></div><div class="fil f2"></div><div class="fil f3"></div><div class="fil f4"></div><div class="fil f5"></div><div class="fil f6"></div><div class="fil f7"></div><div class="fil f8"></div><div class="fil f9"></div></div>' },
+  { id: 'frites',    nom: 'Frites',        dessin: '<div class="dessin frites"><div class="baton b1"></div><div class="baton b2"></div><div class="baton b3"></div><div class="baton b4"></div><div class="baton b5"></div><div class="baton b6"></div></div>' },
+  { id: 'laitue',    nom: 'Laitue',        dessin: '<div class="dessin laitue"><div class="bosse lb1"></div><div class="bosse lb2"></div><div class="bosse lb3"></div><div class="bosse lb4"></div><div class="remplissage"></div><div class="nervure"></div></div>' },
+  { id: 'olive',     nom: 'Olive',         dessin: '<div class="dessin olive"><div class="piment-o"></div></div>' },
+  { id: 'steak',     nom: 'Steak haché',   dessin: '<div class="dessin steak"><div class="marque m1"></div><div class="marque m2"></div><div class="marque m3"></div></div>' },
+  { id: 'poulet',    nom: 'Poulet',        dessin: '<div class="dessin poulet"><div class="strie st1"></div><div class="strie st2"></div><div class="strie st3"></div></div>' },
+  { id: 'saucisse',  nom: 'Saucisse',      dessin: '<div class="dessin saucisse"><div class="trait-s ts1"></div><div class="trait-s ts2"></div><div class="trait-s ts3"></div><div class="trait-s ts4"></div></div>' }
+];
+
+const zoneChoix = document.getElementById('choix');/*récuperer la zone choix et stocker dans zonechoix pour l'utiliser facilement apres *:
+/*boucle de création de ligne dans choix pour chaque ingredient*/
+for (let i = 0; i < listeIngredients.length; i++) {
+  const ing = listeIngredients[i];
+  const ligne = document.createElement('div');
+  ligne.className = 'ligne'; /*attribuer la classe ligne de css a la nouvele div creer*/
+
+  let droite = '<small>toujours inclus</small>';
+  if (ing.id !== 'pain') {
+    droite =
+      '<div class="boutons">' +
+        '<button onclick="retirer(\'' + ing.id + '\')">−</button>' +
+        '<button onclick="ajouter(\'' + ing.id + '\')">+</button>' +
+      '</div>';
+  }
+
+  ligne.innerHTML = '<div class="mini">' + ing.dessin + '</div><span>' + ing.nom + '</span>' + droite;/*remplir l interieur de la ligne avec 3 morceaux*/
+  zoneChoix.appendChild(ligne);
+
+  if (ing.id !== 'pain') {
+    activerGlisser(ligne.querySelector('.mini')/*chercher à l interieur de la ligne l element qui a la classe mini*/  , ing.id  /*transmettre id de ingredient pour que la fonction ajouter savoir quel ingredient à ajouter dans le sandwictch */ );
+  }
+}
+
+function ajouter(nomIngredient) {
+  const couche = document.createElement('div');
+  couche.className = 'c-' + nomIngredient;
+  document.getElementById('couches').appendChild(couche);
+}
+
+function retirer(nomIngredient) {
+  const couches = document.querySelectorAll('#couches .c-' + nomIngredient);
+  if (couches.length > 0) {
+    couches[couches.length - 1].remove();
+  }
+}
+
+
+/*pour savoir si tu as bien lâché l'ingrédient sur #sandwich (et donc l'ajouter) ou ailleurs dans la page (et donc ne rien ajouter).*/
+function estSur(zone, evenement) {      
+  const rect = zone.getBoundingClientRect();
+  return (
+    evenement.clientX >= rect.left &&  /*clientX est la position de souris(=evenement) horizontale*/
+    evenement.clientX <= rect.right &&    
+    evenement.clientY >= rect.top &&     /*rect.top  c est la distance entre le haut de la page et le haut de zone*/
+    evenement.clientY <= rect.bottom
+  );
+}
+
+function activerGlisser(miniature, idIngredient) {
+  miniature.addEventListener('pointerdown', function (evenement) {     /*ecouter l appuie de souris sur la petit dessin=miniature*/
+    evenement.preventDefault();  /*empecher les comportement par defaut comme selection de texte*/
+    const zoneSandwich = document.getElementById('sandwich'); /*recuperer la zone cible=sandwitch*/
+
+    const copie = document.createElement('div');
+    copie.appendChild(miniature.cloneNode(true));  /*copie la miniature et le place dans variable copie*/
+    document.body.appendChild(copie);  /*ajouter la copie sur le body pourque il puisse se deplacer librement*/
+
+    function deplacer(ev) {
+      copie.style.left = ev.clientX + 'px';  /*positionner la copie exactement aux coordonnées horizontales et verticales du pointeur.*/
+      copie.style.top = ev.clientY + 'px';
+    }
+
+    function lacher(ev) {
+      if (estSur(zoneSandwich, ev)) {
+        ajouter(idIngredient);
+      }
+      copie.remove();
+      document.removeEventListener('pointermove', deplacer); /*arrêtent d'écouter les mouvements et le relâchement du pointeur une fois que l'ingrédient a été lâché*/
+      document.removeEventListener('pointerup', lacher);
+    }
+
+    deplacer(evenement);/*initialisent la position de la copie dès l'appui et branchent l'écoute des mouvements et du relâchement sur toute la page.*/
+    document.addEventListener('pointermove', deplacer);
+    document.addEventListener('pointerup', lacher); /*ecoute le pointeur lorsqu il est laché appeler la fonction lacher*/
+  });
+}
+</script>
+</body>
+</html>
